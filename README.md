@@ -23,11 +23,12 @@ Cotizador público de seguros de auto + panel interno protegido por PIN.
 | `SUPABASE_URL` | URL del proyecto Supabase |
 | `SUPABASE_ANON_KEY` | Clave publicable de Supabase |
 | `SERVER_RPC_SECRET` | Clave que habilita las funciones `srv_*` de la base |
-| `RESEND_API_KEY` | Clave de Resend para enviar los avisos por email |
-| `EMAIL_FROM_ADDRESS` | Remitente verificado en Resend (por defecto `onboarding@resend.dev`) |
+| `GMAIL_USER` | Cuenta de Gmail que envía los avisos (`oficinaazul01@gmail.com`) |
+| `GMAIL_APP_PASSWORD` | Contraseña de aplicación de esa cuenta (Google → Seguridad → Contraseñas de aplicaciones; requiere verificación en dos pasos) |
+| `RESEND_API_KEY` / `EMAIL_FROM_ADDRESS` | Alternativa opcional a Gmail: envío por Resend |
 
-Sin `RESEND_API_KEY` las solicitudes se guardan igual y el motivo del fallo de envío queda visible en el panel.
-Con el remitente de prueba `onboarding@resend.dev`, Resend solo entrega a la casilla dueña de la cuenta; para enviar a cualquier casilla hay que verificar un dominio propio en Resend.
+Los avisos llegan a las casillas configuradas en el panel (por defecto `oficinaazul01@gmail.com` y `oficinaazul02@gmail.com`).
+Si el envío falla, la solicitud se guarda igual y el motivo queda visible en el panel.
 
 ## Desarrollo local
 

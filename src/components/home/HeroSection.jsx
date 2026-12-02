@@ -34,7 +34,7 @@ export default function HeroSection() {
           <h1 className="sr-only">Organización Alzamendi | Asesores en Seguros</h1>
           <p className="mt-8 max-w-lg text-base leading-relaxed text-white/80 sm:text-lg">
             Protegé tu auto con la cobertura que realmente necesitás. Completá tus datos y recibí una cotización
-            personalizada, comparando las mejores compañías del mercado.
+            personalizada.
           </p>
           <ul className="mt-8 grid w-full max-w-lg gap-3 text-left sm:grid-cols-1">
             {BULLETS.map(({ icon: Icon, label }) => (

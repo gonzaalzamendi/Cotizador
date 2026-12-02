@@ -82,14 +82,36 @@ export function buildQuoteEmail(q) {
 </html>`;
 }
 
-/** Envío por Resend (https://resend.com). */
-export async function sendEmail({ to, subject, html, fromName }) {
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) throw new Error('RESEND_API_KEY no está configurada en Vercel');
+/**
+ * Envío de emails. Prioridad:
+ * 1) Gmail (SMTP) si están GMAIL_USER y GMAIL_APP_PASSWORD: envía desde esa cuenta a cualquier casilla.
+ * 2) Resend si está RESEND_API_KEY.
+ */
+let gmailTransport;
+
+async function sendWithGmail({ to, subject, html, fromName }) {
+  if (!gmailTransport) {
+    const { default: nodemailer } = await import('nodemailer');
+    gmailTransport = nodemailer.createTransport({
+      service: 'gmail',
+      auth: { user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD.replace(/\s/g, '') },
+    });
+  }
+  try {
+    await gmailTransport.sendMail({ from: `"${fromName}" <${process.env.GMAIL_USER}>`, to, subject, html });
+  } catch (err) {
+    if (err?.code === 'EAUTH') {
+      throw new Error('Gmail rechazó el usuario o la contraseña de aplicación (revisá GMAIL_USER y GMAIL_APP_PASSWORD)');
+    }
+    throw new Error(err?.message || 'Error al enviar por Gmail');
+  }
+}
+
+async function sendWithResend({ to, subject, html, fromName }) {
   const fromAddress = process.env.EMAIL_FROM_ADDRESS || 'onboarding@resend.dev';
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
-    headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ from: `${fromName} <${fromAddress}>`, to: [to], subject, html }),
   });
   if (!res.ok) {
@@ -102,4 +124,10 @@ export async function sendEmail({ to, subject, html, fromName }) {
     }
     throw new Error(detail);
   }
+}
+
+export async function sendEmail(params) {
+  if (process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD) return sendWithGmail(params);
+  if (process.env.RESEND_API_KEY) return sendWithResend(params);
+  throw new Error('No hay un servicio de email configurado (faltan GMAIL_USER y GMAIL_APP_PASSWORD en Vercel)');
 }

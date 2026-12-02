@@ -10,8 +10,8 @@ export default function SiteFooter() {
         <div>
           <BrandLogo className="w-56" />
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/70">
-            Asesoramiento profesional en seguros de vehículos. Comparamos, explicamos y gestionamos tu cobertura de
-            principio a fin.
+            Asesoramiento profesional en seguros de vehículos. Te explicamos cada cobertura y te acompañamos de principio
+            a fin.
           </p>
         </div>
         <div>

@@ -2,8 +2,8 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 import { rpc } from './db.js';
 
 export const DEFAULT_SETTINGS = {
-  notification_email: 'gonzaloalzamendi5@gmail.com',
-  notification_email_2: 'lucas.alzamendi@hotmail.com',
+  notification_email: 'oficinaazul01@gmail.com',
+  notification_email_2: 'oficinaazul02@gmail.com',
   admin_pin: '1234',
 };
 
