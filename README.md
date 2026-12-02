@@ -23,7 +23,7 @@ Cotizador público de seguros de auto + panel interno protegido por PIN.
 | `SUPABASE_URL` | URL del proyecto Supabase |
 | `SUPABASE_ANON_KEY` | Clave publicable de Supabase |
 | `SERVER_RPC_SECRET` | Clave que habilita las funciones `srv_*` de la base |
-| `GMAIL_USER` | Cuenta de Gmail que envía los avisos (`oficinaazul01@gmail.com`) |
+| `GMAIL_USER` | Cuenta de Gmail que envía los avisos (`oficinaazul02@gmail.com`) |
 | `GMAIL_APP_PASSWORD` | Contraseña de aplicación de esa cuenta (Google → Seguridad → Contraseñas de aplicaciones; requiere verificación en dos pasos) |
 | `RESEND_API_KEY` / `EMAIL_FROM_ADDRESS` | Alternativa opcional a Gmail: envío por Resend |
 
